@@ -4,7 +4,7 @@ message: >-
   If you use this software, please cite it using the
   metadata from this file.
 type: software
-version: 1.4.10
+version: 1.4.11
 date-released: '2026-12-09'
 authors:
   - family-names: Simi
@@ -16,10 +16,6 @@ authors:
     email: als2076@med.cornell.edu
     affiliation: Weill Cornell Medicine (WCM)
     orcid: 'https://orcid.org/0000-0002-7607-559X'
-  - family-names: Sboner
-    given-names: Andrea
-    affiliation: Weill Cornell Medicine (WCM)
-    orcid: 'https://orcid.org/0000-0001-6915-3070'
   - family-names: Tang
     given-names: Jeff
     affiliation: Weill Cornell Medicine (WCM)
@@ -28,9 +24,13 @@ authors:
     given-names: Pantelis
     affiliation: Weill Cornell Medicine (WCM)
     orcid: 'https://orcid.org/0009-0006-2425-0882'
+  - family-names: Sboner
+    given-names: Andrea
+    affiliation: Weill Cornell Medicine (WCM)
+    orcid: 'https://orcid.org/0000-0001-6915-3070'
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.14975839
+    value: 10.5281/zenodo.14975838
 repository-code: 'https://github.com/eipm/DispatcherSuite'
 keywords:
   - Apache Kafka
