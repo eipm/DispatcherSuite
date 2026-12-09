@@ -85,10 +85,6 @@
                         <importOrder/> <!-- standard import order -->
                         <removeUnusedImports/>
                         <formatAnnotations/>  <!-- fixes formatting of type annotations -->
-                        <licenseHeader>
-                            <!--content>/* (C)$YEAR */</content-->
-                            <file>${maven.multiModuleProjectDirectory}/license-header</file>
-                        </licenseHeader>
                     </java>
                 </configuration>
             </plugin>
