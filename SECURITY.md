@@ -7,8 +7,8 @@ currently being supported with security updates.
 
 | Version | Supported          |
 |---------| ------------------ |
-| 1.4.10   | :white_check_mark: |
-| < 1.4.10 | :x:                |
+| 1.4.11   | :white_check_mark: |
+| < 1.4.11 | :x:                |
 
 ## Reporting a Vulnerability
 
