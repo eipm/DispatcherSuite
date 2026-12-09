@@ -44,7 +44,17 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 
 @RunWith(SpringRunner.class)
-@SpringBootTest(classes = DispatcherApp.class)
+@SpringBootTest(
+    classes = DispatcherApp.class,
+    properties = {
+      "spring.kafka.consumer.auto-offset-reset=earliest",
+      "spring.kafka.listener.missing-topics-fatal=false",
+      "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
+      "kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
+      "kafka.bootstrapServers=${spring.embedded.kafka.brokers}",
+      "kafka.consumer.bootstrap-servers=${spring.embedded.kafka.brokers}",
+      "kafka.producer.bootstrap-servers=${spring.embedded.kafka.brokers}"
+    })
 @AutoConfigureMockMvc
 @EmbeddedKafka(
     partitions = 1,
