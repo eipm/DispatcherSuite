@@ -34,14 +34,24 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit4.SpringRunner;
 
 @RunWith(SpringRunner.class)
-@SpringBootTest
-@DirtiesContext
+@SpringBootTest(
+    classes = DispatcherApp.class,
+    properties = {
+      "spring.kafka.consumer.auto-offset-reset=earliest",
+      "spring.kafka.listener.missing-topics-fatal=false",
+      "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
+      "kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
+      "kafka.bootstrapServers=${spring.embedded.kafka.brokers}",
+      "kafka.consumer.bootstrap-servers=${spring.embedded.kafka.brokers}",
+      "kafka.producer.bootstrap-servers=${spring.embedded.kafka.brokers}"
+    })
+@AutoConfigureMockMvc
 @EmbeddedKafka(
     partitions = 1,
     topics = {SpringKafkaApplicationTest.TEST_TOPIC})
@@ -65,7 +75,8 @@ public class SpringKafkaApplicationTest {
   public void testSendReceive() throws Exception {
     receiver.resetLatch();
     sender.send(TEST_TOPIC, params);
-    receiver.getLatch().await(10000, TimeUnit.MILLISECONDS);
+    boolean received = receiver.getLatch().await(10000, TimeUnit.MILLISECONDS);
+    assertThat(received).isTrue();
     assertThat(receiver.getLatch().getCount()).isEqualTo(0);
   }
 
